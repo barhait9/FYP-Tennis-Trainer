@@ -1,5 +1,5 @@
 // components/PracticeButtons.tsx
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { colours } from '../../constants/colours';
 
 //Created so that it can be used later to notify the user about a training session on a specific day of the week. The days are represented as numbers, with 1 being Sunday and 7 being Saturday.
@@ -18,9 +18,10 @@ const DAYS: { label: string; value: Weekday }[] = [
 type Props = {
   selected: Weekday[];
   onChange: (days: Weekday[]) => void;
+  style?: StyleProp<ViewStyle>;
 };
 
-export function PracticeButtons({ selected, onChange }: Props) {
+export function PracticeButtons({ selected, onChange, style }: Props) {
   const toggle = (day: Weekday) => {
     onChange(
       selected.includes(day)
@@ -30,7 +31,7 @@ export function PracticeButtons({ selected, onChange }: Props) {
   };
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, style]}>
       {DAYS.map(({ label, value }) => {
         const active = selected.includes(value);
         return (
@@ -56,12 +57,12 @@ const GREEN = colours.primary;
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 5,
   },
   day: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 50,
+    height: 50,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#0B0B0B',

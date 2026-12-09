@@ -3,15 +3,19 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import React from 'react'
 import { colours } from '../../constants/colours'
 import { PracticeButtons, Weekday } from '../../components/ui/PracticeButtons'
+import { Card } from '../../components/ui/Card'
 
 const Home = () => {
   const [practiceDays, setPracticeDays] = React.useState<Weekday[]>([]);
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Home</Text>
-
       <Text style={styles.sectionHeading}>Serve Practice Days</Text>
-      <PracticeButtons selected={practiceDays} onChange={setPracticeDays} />
+      <PracticeButtons style={styles.practiceButtonsContainer} selected={practiceDays} onChange={setPracticeDays} />
+      <Card>
+        <Text style={styles.accountOverviewTitle}>Account overview</Text>
+        <Text style={styles.accountOverviewSubtitle}>Serve accuracy and streak</Text>
+      </Card>
     </SafeAreaView>
   )
 }
@@ -42,5 +46,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: colours.primary,
     marginBottom: 12,
+  },
+  practiceButtonsContainer: {
+    marginBottom: 24,
+  },
+  accountOverviewTitle: {
+    fontSize: 24,
+    fontWeight: '600',
+    color: colours.text,
+    marginBottom: 5,
+  },
+  accountOverviewSubtitle: {
+    fontSize: 16,
+    color: '#8A8A8A',
   },
 })
