@@ -4,7 +4,7 @@ import type { TextStyle } from 'react-native'
 import { colours } from '../constants/colours'
 
 const titleStyle: TextStyle = {
-  color: colours.primary,
+  color: colours.neonGreen,
   fontSize: 20,
   fontWeight: 'bold',
 }
@@ -27,7 +27,7 @@ export default function RootLayout() {
             headerShown: true,
             title: 'Account',
             headerStyle: { backgroundColor: colours.background },
-            headerTintColor: colours.primary,
+            headerTintColor: colours.neonGreen,
           }}
         />
       </Stack>
