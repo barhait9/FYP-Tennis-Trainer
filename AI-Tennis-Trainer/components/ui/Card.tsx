@@ -1,5 +1,7 @@
+// components/ui/Card.tsx
 import { StyleSheet, View, ViewStyle, StyleProp } from 'react-native';
 import React from 'react';
+import { colours } from '../../constants/colours';
 
 type Props = {
   children: React.ReactNode;
@@ -12,9 +14,9 @@ export function Card({ children, style }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#0F0F0F',
+    backgroundColor: colours.cardBackground,
     borderWidth: 1,
-    borderColor: '#173321',
+    borderColor: colours.forestGreen,
     borderRadius: 20,
     padding: 16,
   },

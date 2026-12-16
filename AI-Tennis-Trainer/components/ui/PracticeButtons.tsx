@@ -1,4 +1,4 @@
-// components/PracticeButtons.tsx
+// components/ui/PracticeButtons.tsx
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { colours } from '../../constants/colours';
 
@@ -52,12 +52,12 @@ export function PracticeButtons({ selected, onChange, style }: Props) {
   );
 }
 
-const GREEN = colours.primary;
+const GREEN = colours.neonGreen;
 
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: 5,
+    gap: 6,
   },
   day: {
     width: 50,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#0B0B0B',
     borderWidth: 1,
-    borderColor: '#173321',
+    borderColor: colours.forestGreen,
   },
   dayActive: {
     backgroundColor: GREEN,
