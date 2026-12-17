@@ -4,19 +4,13 @@ import Svg, { Path } from 'react-native-svg'
 import React from 'react'
 import { colours } from '../../constants/colours'
 import { Card } from '../../components/ui/Card'
+import { useRouter } from 'expo-router'
+import { PlusIcon } from '../../components/ui/Icons'
 
-const PlusIcon = ({ size = 24, color = colours.text }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" style={styles.icon}>
-    <Path
-      d="M12 5v14M5 12h14"
-      stroke={color}
-      strokeWidth={2}
-      strokeLinecap="round"
-    />
-  </Svg>
-)
+
 
 const Record = () => {
+  const router = useRouter()
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Record</Text>
@@ -26,7 +20,7 @@ const Record = () => {
         <Text style={styles.videocardText}>
           Capture your serves and get feedback on your serve technique.
         </Text>
-        <Pressable style={({ pressed }) => [styles.button,styles.primaryButton,pressed && styles.pressed,]} onPress={() => {}}>
+        <Pressable style={({ pressed }) => [styles.button,styles.primaryButton,pressed && styles.pressed,]} onPress={() => router.push('/recordCamera')}>
           <Text style={styles.primaryButtonText}>Start recording</Text>
         </Pressable>
         <Pressable style={({ pressed }) => [ styles.button, styles.secondaryButton, pressed && styles.pressed, ]} onPress={() => {}}>
